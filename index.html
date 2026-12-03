@@ -154,6 +154,43 @@ details p{color:var(--mu);padding-bottom:16px;font-size:.93rem}
 
 footer{text-align:center;color:var(--mu);font-size:.82rem;padding:40px 18px 20px}
 
+
+/* ===== store ===== */
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px;align-items:center}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--mu);padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.tab span{opacity:.7;margin-inline-start:4px;font-size:.8rem}
+.tab.on{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#04223a;border-color:transparent}
+.search{flex:1;min-width:180px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;color:var(--mu)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--tx);font:inherit;padding:10px 0;min-width:0}
+.search:focus-within{border-color:var(--blue)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer;transition:border-color .2s,transform .2s;text-align:start;color:inherit;font:inherit;width:100%}
+.card:hover{border-color:var(--blue);transform:translateY(-3px)}
+.ti{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;font-weight:900;color:#fff;overflow:hidden;flex:none}
+.ti img{width:100%;height:100%;object-fit:cover}
+.card .mid{flex:1;min-width:0}
+.card b{display:block;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card small{color:var(--mu);font-size:.8rem;display:block}
+.kind{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:4px}
+.kind.app{background:rgba(42,159,232,.15);color:var(--blue2)}.kind.game{background:rgba(167,139,250,.17);color:#a78bfa}
+.get{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#04223a;flex:none;font-size:1.1rem;transition:transform .15s}
+.get:active{transform:scale(.92)}
+dialog{border:0;background:transparent;color:var(--tx);margin:auto auto 0;width:100%;max-width:640px;max-height:92vh;padding:0;overflow:visible}
+dialog::backdrop{background:rgba(5,8,20,.7);backdrop-filter:blur(4px)}
+.sheet-in{background:var(--bg2);border:1px solid var(--line);border-radius:28px 28px 0 0;padding:22px 18px calc(22px + var(--bot));max-height:92vh;overflow-y:auto;animation:rise .3s both}
+.sh-top{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.sh-top .ti{width:76px;height:76px;border-radius:22px;font-size:2rem}
+.sh-top h3{font-size:1.25rem;line-height:1.3}
+.x{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);display:grid;place-items:center;cursor:pointer;flex:none}
+.sh-btn{width:100%;margin:6px 0 16px}
+@media (min-width:760px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  dialog{margin:auto}
+  .sheet-in{border-radius:28px}
+}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+
 /* ===== bottom bar ===== */
 .bar{position:fixed;inset-inline:0;bottom:0;z-index:50;padding:10px 14px calc(10px + var(--bot));background:rgba(12,18,36,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;gap:10px;transform:translateY(110%);transition:transform .3s}
 .bar.on{transform:none}
@@ -205,6 +242,8 @@ footer{text-align:center;color:var(--mu);font-size:.82rem;padding:40px 18px 20px
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
 </defs></svg>
 
 <!-- ===== top ===== -->
@@ -212,9 +251,9 @@ footer{text-align:center;color:var(--mu);font-size:.82rem;padding:40px 18px 20px
   <div class="wrap">
     <a class="brand" href="#top"><span class="logo">ع</span><span class="bn">عبود متواضع وعلوش العزيزي</span><svg class="vb"><use href="#vb"/></svg></a>
     <nav class="nav" aria-label="التنقل">
+      <a href="#store">المتجر</a>
       <a href="#features">المميزات</a>
       <a href="#screens">الشاشات</a>
-      <a href="#details">التفاصيل</a>
       <a href="#faq">الأسئلة</a>
     </nav>
     <a class="pill" href="https://t.me/Tet_7risBot" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg>بوت التوثيق</a>
@@ -228,22 +267,17 @@ footer{text-align:center;color:var(--mu);font-size:.82rem;padding:40px 18px 20px
     <div class="hero-txt">
       <span class="chip"><span class="dot"></span>الموقع الرسمي</span>
       <h1>عبود متواضع<svg class="vb"><use href="#vb"/></svg><br>وعلوش العزيزي<svg class="vb"><use href="#vb"/></svg></h1>
-      <p class="lead">حمّل تطبيق <span id="hName">M-Chat</span> مباشرة من الموقع الرسمي. دردشة بسيطة وسريعة، وحسابك يتوثّق بشارة زرقاء.</p>
-
-      <div class="appline">
-        <div class="app-ic" id="hIcon">M</div>
-        <div><b id="hTitle">M-Chat</b><small id="hSub">عبود متواضع وعلوش العزيزي · أندرويد</small></div>
-      </div>
+      <p class="lead">حمّل تطبيقاتنا وألعابنا مباشرة من الموقع الرسمي، ووثّق حسابك بشارة زرقاء عبر بوت تيليجرام.</p>
 
       <div class="cta">
-        <a class="btn btn-main" id="dl" href="#" aria-disabled="true"><svg class="i"><use href="#i-dl"/></svg><span><span id="dlText">قريباً</span><small id="dlSz">مجاني</small></span></a>
+        <a class="btn btn-main" href="#store"><svg class="i"><use href="#i-dl"/></svg><span>تصفّح التطبيقات والألعاب<small>تنزيل مجاني ومباشر</small></span></a>
         <a class="btn btn-ghost" href="https://t.me/Tet_7risBot" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg>وثّق حسابك</a>
       </div>
 
       <div class="stats">
-        <div><b id="stSize">—</b><span>الحجم</span></div>
+        <div><b id="stApps">0</b><span>تطبيقات</span></div>
+        <div><b id="stGames">0</b><span>ألعاب</span></div>
         <div><b id="stDl">0</b><span>تنزيلات</span></div>
-        <div><b id="stVer">—</b><span>الإصدار</span></div>
       </div>
     </div>
 
@@ -261,6 +295,21 @@ footer{text-align:center;color:var(--mu);font-size:.82rem;padding:40px 18px 20px
     </div>
   </div>
 </div>
+
+<!-- ===== store ===== -->
+<section id="store"><div class="wrap">
+  <h2 class="h2">التطبيقات والألعاب</h2>
+  <p class="sub">كل شي ينزل من الموقع الرسمي. اختار وحمّل.</p>
+  <div class="tools">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-k="all" role="tab">الكل <span id="cAll">0</span></button>
+      <button class="tab" data-k="app" role="tab">تطبيقات <span id="cApp">0</span></button>
+      <button class="tab" data-k="game" role="tab">ألعاب <span id="cGame">0</span></button>
+    </div>
+    <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="ابحث بالاسم…" autocomplete="off"></label>
+  </div>
+  <div class="grid" id="grid"><div class="empty">جاري التحميل…</div></div>
+</div></section>
 
 <!-- ===== features ===== -->
 <section id="features"><div class="wrap">
@@ -302,21 +351,14 @@ footer{text-align:center;color:var(--mu);font-size:.82rem;padding:40px 18px 20px
   </div>
 </div></section>
 
-<!-- ===== details (dynamic) ===== -->
-<section id="details"><div class="wrap">
-  <h2 class="h2">تفاصيل التطبيق</h2>
-  <p class="sub" id="dSub">معلومات الإصدار الحالي.</p>
-  <div id="app"><div class="empty">جاري التحميل…</div></div>
-</div></section>
-
 <!-- ===== faq ===== -->
 <section id="faq"><div class="wrap">
   <h2 class="h2">أسئلة شائعة</h2>
   <p class="sub">إجابات سريعة قبل ما تبدأ.</p>
-  <details><summary>كيف أثبّت التطبيق؟<svg class="i"><use href="#i-down"/></svg></summary><p>اضغط «تنزيل» وافتح ملف APK. إذا طلب الجهاز، اسمح بالتثبيت من مصادر خارجية ثم اضغط «تثبيت».</p></details>
+  <details><summary>كيف أثبّت التطبيق؟<svg class="i"><use href="#i-down"/></svg></summary><p>اضغط «تنزيل» وافتح الملف. إذا طلب الجهاز، اسمح بالتثبيت من مصادر خارجية ثم اضغط «تثبيت».</p></details>
   <details><summary>هل التطبيق مجاني؟<svg class="i"><use href="#i-down"/></svg></summary><p>نعم، التنزيل والاستخدام مجانيان.</p></details>
   <details><summary>كيف أوثّق حسابي بالشارة الزرقاء؟<svg class="i"><use href="#i-down"/></svg></summary><p>افتح بوت التوثيق على تيليجرام وأرسل طلبك، وبعد المراجعة تظهر الشارة بحسابك.</p></details>
-  <details><summary>أين أحمّل النسخ القديمة؟<svg class="i"><use href="#i-down"/></svg></summary><p>تلقاها بقسم «الإصدارات السابقة» بقسم التفاصيل أعلاه، إذا كانت متوفرة.</p></details>
+  <details><summary>أين أحمّل النسخ القديمة؟<svg class="i"><use href="#i-down"/></svg></summary><p>افتح التطبيق أو اللعبة من المتجر، وتلقى «الإصدارات السابقة» داخل نافذة التفاصيل إذا كانت متوفرة.</p></details>
 
   <div class="bot">
     <svg class="big" viewBox="0 0 24 24"><use href="#vb"/></svg>
@@ -330,83 +372,101 @@ footer{text-align:center;color:var(--mu);font-size:.82rem;padding:40px 18px 20px
 
 <!-- ===== sticky bar (mobile) ===== -->
 <div class="bar" id="bar">
-  <a class="btn btn-main" id="dl2" href="#" aria-disabled="true"><svg class="i"><use href="#i-dl"/></svg>تنزيل</a>
+  <a class="btn btn-main" href="#store"><svg class="i"><use href="#i-dl"/></svg>التطبيقات والألعاب</a>
   <a class="btn btn-ghost" href="https://t.me/Tet_7risBot" target="_blank" rel="noopener">بوت التوثيق</a>
 </div>
 
+<dialog id="sheet" aria-label="تفاصيل"><div class="sheet-in" id="sheetBody"></div></dialog>
+
 <script>
-// رابط Firebase (نفس قاعدة البوت). يُستخدم إذا لم يتوفر app.json بجانب الصفحة
+// رابط Firebase (نفس قاعدة البوت): app.json هو الكتالوج، وعدّاد التنزيلات يتخزّن بـ site_dl
 var FB_URL="https://ueiw-12d0e-default-rtdb.asia-southeast1.firebasedatabase.app";
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ic(n){return '<svg class="i"><use href="#i-'+n+'"/></svg>'}
 function row(icon,label,val,id){return '<div class="row"><div class="ri">'+ic(icon)+'</div><div>'+(label?'<small>'+label+'</small>':'')+'<b'+(id?' id="'+id+'"':'')+'>'+esc(val)+'</b></div></div>'}
+var COLORS=['#2a9fe8','#a78bfa','#f472b6','#fb923c','#34d399','#f59e0b','#06b6d4','#ef4444'];
+var items=[],counts={},filter='all',query='';
 
 function getData(){
   return fetch('app.json?'+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()})
   .catch(function(){return fetch(FB_URL+'/site_app.json').then(function(r){return r.json()})});
 }
+function getCounts(){return fetch(FB_URL+'/site_dl.json').then(function(r){return r.json()}).catch(function(){return null})}
+function norm(d){
+  if(d&&d.items)return d.items;
+  if(d&&d.current){var c=d.current;c.id=c.id||'a0';c.kind=c.kind||'app';c.old=d.old||[];return [c]}
+  return [];
+}
+function dls(it){return counts[it.id]!=null?counts[it.id]:(it.downloads||0)}
+function tile(it){
+  var col=COLORS[(it.name||'?').charCodeAt(0)%COLORS.length];
+  return '<div class="ti" style="background:'+col+'">'+(it.icon?'<img src="'+esc(it.icon)+'" alt="" loading="lazy">':esc((it.name||'?').charAt(0)))+'</div>';
+}
+function kindTag(it){return it.kind==='game'?'<span class="kind game">'+ic('zap')+'لعبة</span>':'<span class="kind app">'+ic('phone')+'تطبيق</span>'}
 
-function setDl(a){
-  ['dl','dl2'].forEach(function(id){
-    var el=$(id);el.href=a.file;el.removeAttribute('aria-disabled');
-    el.onclick=function(){count(a)};
+function stats(){
+  var a=items.filter(function(i){return i.kind!=='game'}).length,g=items.length-a,t=0;
+  items.forEach(function(i){t+=dls(i)});
+  $('stApps').textContent=a;$('stGames').textContent=g;$('stDl').textContent=t;
+  $('cAll').textContent=items.length;$('cApp').textContent=a;$('cGame').textContent=g;
+}
+
+function list(){
+  var q=query.trim().toLowerCase();
+  var v=items.filter(function(i){
+    return (filter==='all'||(filter==='game'?i.kind==='game':i.kind!=='game'))&&(!q||String(i.name).toLowerCase().indexOf(q)>-1);
   });
-  $('dlText').textContent='تنزيل '+(a.name||'التطبيق');
-  $('dlSz').innerHTML='<bdi>'+esc(a.size)+' MB</bdi> · مجاني';
+  if(!items.length){$('grid').innerHTML='<div class="empty" style="grid-column:1/-1">لا يوجد شي منشور حالياً.<br>ترقّبوا قريباً.</div>';return}
+  if(!v.length){$('grid').innerHTML='<div class="empty" style="grid-column:1/-1">ما لقينا نتائج. جرّب كلمة ثانية.</div>';return}
+  $('grid').innerHTML=v.map(function(it){
+    return '<div class="card" tabindex="0" role="button" data-id="'+esc(it.id)+'">'+tile(it)+
+      '<div class="mid"><b>'+esc(it.name)+'</b><small>'+esc(it.version)+' · <bdi>'+esc(it.size)+' MB</bdi></small>'+kindTag(it)+'</div>'+
+      '<a class="get" href="'+esc(it.file)+'" data-dl="'+esc(it.id)+'" aria-label="تنزيل '+esc(it.name)+'" onclick="event.stopPropagation()">'+ic('dl')+'</a></div>';
+  }).join('');
 }
 
-function render(d){
-  if(!d||!d.current){
-    $('app').innerHTML='<div class="panel"><div class="empty">لا يوجد تطبيق منشور حالياً.<br>ترقّبوا قريباً.</div></div>';
-    $('dSub').textContent='لم يُنشر إصدار بعد.';
-    return;
-  }
-  var a=d.current,old=d.old||[];
-  var dev=a.developer||'عبود متواضع وعلوش العزيزي';
-  document.title=a.name+' | عبود متواضع وعلوش العزيزي';
-  $('hName').textContent=a.name;
-  $('hTitle').textContent=a.name+' '+(a.version||'');
-  $('hSub').textContent=dev+' · أندرويد';
-  if(a.icon){$('hIcon').innerHTML='<img src="'+esc(a.icon)+'" alt="">'}else{$('hIcon').textContent=(a.name||'?').charAt(0)}
-  $('stSize').innerHTML='<bdi>'+esc(a.size)+' MB</bdi>';
-  $('stDl').textContent=a.downloads||0;
-  $('stVer').textContent=a.version||'—';
-  [].forEach.call(document.querySelectorAll('.vtxt'),function(e){e.textContent=a.version||'—'});
-  $('dSub').textContent='معلومات '+a.name+' '+(a.version||'');
-  setDl(a);
-
-  var h='';
-  if(a.desc)h+='<div class="panel" style="margin-bottom:14px"><h3>وصف التطبيق</h3><div class="desc">'+esc(a.desc)+'</div></div>';
-  h+='<div class="cols">';
-  h+='<div><div class="panel"><h3>معلومات أساسية</h3>'+row('user','مطوّر',dev)+row('chat','فئة','تواصل')+row('shield','تصنيف العمر','3+')+row('globe','اللغات','العربية')+'</div>';
-  h+='<div class="panel"><h3>نموذج التوزيع</h3>'+row('tag','التسعير','مجاني')+row('file','الترخيص','ملكية خاصة')+row('check','','جميع الحقوق محفوظة © '+dev+' 2026')+'</div></div>';
-  h+='<div><div class="panel"><h3>متطلبات النظام</h3>'+row('phone','نظام التشغيل','أندرويد')+row('cpu','المعمارية','armeabi-v7a, arm64-v8a')+'</div>';
-  h+='<div class="panel"><h3>الأمن والخصوصية</h3>'+row('lock','الأذونات المطلوبة','الإنترنت، التخزين')+(a.sha256?row('key','توقيع الشهادة',String(a.sha256).slice(0,16)):'')+'</div>';
-  h+='<div class="panel"><h3>معلومات التنزيل</h3>'+row('dl','التنزيلات',a.downloads||0,'dc2')+row('cal','التاريخ',a.date||'—')+row('box','نوع الملف','APK')+row('hdd','الحجم',a.size+' ميجابايت')+(a.sha256?row('key','SHA256',a.sha256):'')+(a.pkg?row('box','اسم الحزمة',a.pkg):'')+'</div></div>';
-  h+='</div>';
-  if(old.length){
-    h+='<div class="panel" id="old" style="margin-top:14px"><h3>الإصدارات السابقة</h3>'+old.map(function(o){
-      return '<div class="old"><span>'+esc(o.name)+' '+esc(o.version)+' · <bdi>'+esc(o.size)+' MB</bdi></span><a href="'+esc(o.file)+'">'+ic('dl')+'تنزيل</a></div>';
-    }).join('')+'</div>';
-  }
-  $('app').innerHTML=h;
+function openSheet(id){
+  var it=items.filter(function(i){return i.id===id})[0];if(!it)return;
+  var dev=it.developer||'عبود متواضع وعلوش العزيزي',old=it.old||[],h='';
+  h+='<div class="sh-top">'+tile(it)+'<div><h3>'+esc(it.name)+'</h3><small style="color:var(--mu)">'+esc(it.version)+' · '+esc(dev)+'</small><br>'+kindTag(it)+'</div><button class="x" onclick="$(\'sheet\').close()" aria-label="إغلاق">'+ic('x')+'</button></div>';
+  h+='<a class="btn btn-main sh-btn" href="'+esc(it.file)+'" data-dl="'+esc(it.id)+'">'+ic('dl')+'<span>تنزيل<small><bdi>'+esc(it.size)+' MB</bdi> · مجاني</small></span></a>';
+  if(it.desc)h+='<div class="panel" style="margin-bottom:14px"><h3>الوصف</h3><div class="desc">'+esc(it.desc)+'</div></div>';
+  h+='<div class="panel"><h3>معلومات</h3>'+row('user','مطوّر',dev)+row('dl','التنزيلات',dls(it),'sd')+row('cal','التاريخ',it.date||'—')+row('box','نوع الملف',it.ftype||'APK')+row('hdd','الحجم',it.size+' ميجابايت')+(it.sha256?row('key','SHA256',it.sha256):'')+'</div>';
+  if(old.length)h+='<div class="panel" style="margin-top:14px"><h3>الإصدارات السابقة</h3>'+old.map(function(o){return '<div class="old"><span>'+esc(o.name)+' '+esc(o.version)+' · <bdi>'+esc(o.size)+' MB</bdi></span><a href="'+esc(o.file)+'">'+ic('dl')+'تنزيل</a></div>'}).join('')+'</div>';
+  $('sheetBody').innerHTML=h;
+  var d=$('sheet');if(d.showModal)d.showModal();else d.setAttribute('open','');
 }
 
-function count(a){
-  var n=(a.downloads||0)+1;a.downloads=n;
-  ['stDl','dc2'].forEach(function(i){if($(i))$(i).textContent=n});
-  try{fetch(FB_URL+'/site_app/current/downloads.json',{method:'PUT',body:JSON.stringify(n)})}catch(e){}
+function count(id){
+  var it=items.filter(function(i){return i.id===id})[0];if(!it)return;
+  var n=dls(it)+1;counts[id]=n;stats();
+  if($('sd'))$('sd').textContent=n;
+  try{fetch(FB_URL+'/site_dl/'+encodeURIComponent(id)+'.json',{method:'PUT',body:JSON.stringify(n)})}catch(e){}
 }
 
-// شريط التنزيل السفلي: يظهر عند تجاوز زر التنزيل الرئيسي
+document.addEventListener('click',function(e){
+  var dl=e.target.closest('[data-dl]');if(dl){count(dl.getAttribute('data-dl'));return}
+  var c=e.target.closest('.card');if(c)openSheet(c.getAttribute('data-id'));
+  var t=e.target.closest('.tab');
+  if(t){filter=t.getAttribute('data-k');[].forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x===t)});list()}
+  if(e.target===$('sheet'))$('sheet').close();
+});
+document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('card')){e.preventDefault();openSheet(e.target.getAttribute('data-id'))}
+});
+$('q').addEventListener('input',function(){query=this.value;list()});
+
+// شريط التنزيل السفلي (جوال): يظهر بعد تجاوز القسم الرئيسي
 (function(){
-  var bar=$('bar'),btn=$('dl');
-  if(!('IntersectionObserver' in window)){bar.classList.add('on');return}
-  new IntersectionObserver(function(e){bar.classList.toggle('on',!e[0].isIntersecting)},{threshold:0}).observe(btn);
+  var bar=$('bar'),hero=document.querySelector('.hero');
+  if(!('IntersectionObserver' in window)||!hero){bar.classList.add('on');return}
+  new IntersectionObserver(function(e){bar.classList.toggle('on',!e[0].isIntersecting)},{threshold:0}).observe(hero);
 })();
 
-getData().then(render).catch(function(){render(null)});
+Promise.all([getData().catch(function(){return null}),getCounts()]).then(function(r){
+  items=norm(r[0]);counts=r[1]||{};stats();list();
+});
 </script>
 </body>
 </html>
