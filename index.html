@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عبود متواضع | تنزيل التطبيق</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+:root{--g:#3fae4b;--g2:#2e8b3a;--t:#1f2937;--m:#6b7280;--l:#e5e7eb;--c:#0ea5c6;--bg:#f6f8fa}
+body{background:var(--bg);color:var(--t);padding-bottom:96px}
+a{color:var(--c)}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--l);display:flex;align-items:center;gap:12px;padding:10px 14px}
+.top .brand{flex:1;font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.top .brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#fbbf24,#b45309);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:.95rem}
+.ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#eef2f7;color:#334155}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.hero{background:#fff;border:1px solid var(--l);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center}
+.app-ic{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,#111,#3b2a05);border:2px solid #d4a017;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800;color:#fbbf24;flex:none;overflow:hidden}
+.app-ic img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:1.35rem;font-weight:800;line-height:1.3}
+.hero p{color:var(--m);font-size:.85rem;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--l);border-radius:16px;margin-top:12px}
+.stats div{padding:12px 6px;text-align:center;border-left:1px solid var(--l)}.stats div:last-child{border:0}
+.stats b{display:block;font-size:1.05rem}.stats span{font-size:.75rem;color:var(--m)}
+.promo{margin-top:12px;border-radius:18px;padding:20px;background:linear-gradient(135deg,#1f2937,#111827);color:#fff;position:relative;overflow:hidden}
+.promo h3{color:#fcd34d;font-size:1.3rem;margin-bottom:6px}.promo p{font-size:.85rem;color:#cbd5e1;padding-left:40px}
+.promo .go{position:absolute;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;background:#fcd34d;color:#111;display:flex;align-items:center;justify-content:center;font-weight:800}
+.sec{margin-top:16px}
+.sec h2{font-size:.95rem;font-weight:800;margin:0 4px 8px}
+.box{background:#fff;border:1px solid var(--l);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid #f1f5f9}.row:last-child{border:0}
+.row .ri{width:30px;height:30px;border-radius:9px;border:1.5px solid #7dd3e8;color:var(--c);display:flex;align-items:center;justify-content:center;flex:none;font-size:.85rem}
+.row small{display:block;color:var(--m);font-size:.72rem}.row b{font-size:.88rem;font-weight:700;word-break:break-all}
+.desc{padding:14px;line-height:1.9;font-size:.9rem;color:#374151;white-space:pre-line}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--l);padding:10px 12px;display:flex;gap:8px;align-items:center;z-index:30}
+.dl{flex:1.6;background:var(--g);color:#fff;border:0;border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(63,174,75,.4)}
+.dl:active{background:var(--g2)}
+.dl b{font-size:1.05rem;display:block;text-align:right}.dl small{font-size:.72rem;opacity:.9}
+.alt{flex:1;border:1px solid #cbd5e1;border-radius:12px;padding:12px 6px;text-align:center;font-size:.78rem;color:#334155;text-decoration:none;background:#fff;font-weight:600}
+.info{margin-top:16px;background:#e6f7fa;border-radius:12px;padding:13px;font-size:.8rem;color:#0f5f70;line-height:1.8}
+.old{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid #f1f5f9;font-size:.88rem}.old:last-child{border:0}
+.old a{background:#eaf7ec;color:var(--g2);padding:5px 12px;border-radius:20px;text-decoration:none;font-weight:700;font-size:.8rem}
+.empty{text-align:center;padding:50px 20px;color:var(--m)}
+footer{text-align:center;color:var(--m);font-size:.78rem;padding:20px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="ic">☰</div>
+  <div class="brand"><i>ع</i>عبود متواضع</div>
+  <div class="ic">🔍</div>
+</div>
+
+<div class="wrap" id="app"><div class="empty">جاري التحميل...</div></div>
+
+<div class="bar" id="bar" style="display:none">
+  <a class="dl" id="dl" href="#"><div><b>تنزيل</b><small id="dlsz"></small> · <small>مجاني</small></div><span>⬇</span></a>
+  <a class="alt" href="#old" id="oldBtn">الإصدارات السابقة</a>
+  <a class="alt" id="tgBtn" href="https://t.me/Tet_7risBot" target="_blank">بوت التوثيق</a>
+</div>
+
+<footer>© 2026 عبود متواضع — جميع الحقوق محفوظة</footer>
+
+<script>
+// رابط Firebase (نفس قاعدة البوت). يُستخدم إذا لم يتوفر app.json بجانب الصفحة
+var FB_URL="https://ueiw-12d0e-default-rtdb.asia-southeast1.firebasedatabase.app";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function row(ic,label,val,link){return '<div class="row"><div class="ri">'+ic+'</div><div><small>'+label+'</small><b>'+(link?'<a href="'+esc(link)+'">'+esc(val)+'</a>':esc(val))+'</b></div></div>'}
+
+function getData(){
+  return fetch('app.json?'+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()})
+  .catch(function(){return fetch(FB_URL+'/site_app.json').then(function(r){return r.json()})});
+}
+
+function render(d){
+  if(!d||!d.current){$('app').innerHTML='<div class="empty">لا يوجد تطبيق منشور حالياً.<br>ترقّبوا قريباً 💜</div>';return}
+  var a=d.current,old=d.old||[];
+  document.title=a.name+' | عبود متواضع';
+  var h='';
+  h+='<div class="hero"><div class="app-ic">'+(a.icon?'<img src="'+esc(a.icon)+'" alt="">':esc((a.name||'?').charAt(0)))+'</div><div><h1>'+esc(a.name)+' '+esc(a.version)+'</h1><p>'+esc(a.developer||'عبود متواضع')+'</p></div></div>';
+  h+='<div class="stats"><div><b>'+esc(a.size)+' MB</b><span>الحجم</span></div><div><b id="dcount">'+(a.downloads||0)+'</b><span>تنزيلات</span></div><div><b>آمن ✔</b><span>فحص</span></div></div>';
+  h+='<div class="promo"><h3>'+esc(a.name)+'</h3><p>'+esc((a.desc||'حمّل التطبيق مجاناً من الموقع الرسمي').slice(0,90))+'</p><div class="go">›</div></div>';
+  if(a.desc)h+='<div class="sec"><h2>وصف التطبيق</h2><div class="box desc">'+esc(a.desc)+'</div></div>';
+  h+='<div class="sec"><h2>معلومات حول '+esc(a.name)+' '+esc(a.version)+'</h2></div>';
+  h+='<div class="sec"><h2>معلومات أساسية</h2><div class="box">'+row('👤','مطوّر',a.developer||'عبود متواضع')+row('☰','فئة','تواصل')+row('🔞','تصنيف العمر','3+')+row('🌐','اللغات','العربية')+'</div></div>';
+  h+='<div class="sec"><h2>نموذج التوزيع</h2><div class="box">'+row('🏷','التسعير','مجاني')+row('📄','الترخيص','ملكية خاصة')+row('©','','جميع الحقوق محفوظة © '+(a.developer||'عبود متواضع')+' 2026')+'</div></div>';
+  h+='<div class="sec"><h2>متطلبات النظام</h2><div class="box">'+row('📱','نظام التشغيل','أندرويد')+row('⚙','هندسة معمارية','armeabi-v7a, arm64-v8a')+'</div></div>';
+  h+='<div class="sec"><h2>الأمن والخصوصية</h2><div class="box">'+row('🔒','الأذونات المطلوبة','الإنترنت، التخزين')+(a.sha256?row('🔑','توقيع الشهادة',String(a.sha256).slice(0,16)):'')+'</div></div>';
+  h+='<div class="sec"><h2>معلومات التنزيل</h2><div class="box">'+row('⬇','التنزيلات','',null).replace('<b></b>','<b id="dc2">'+(a.downloads||0)+'</b>')+row('📅','التاريخ',a.date||'')+row('📦','نوع الملف','APK')+row('💾','الحجم',a.size+' ميجابايت')+(a.sha256?row('#','SHA256',a.sha256):'')+'</div></div>';
+  if(a.pkg)h+='<div class="sec"><h2>التفاصيل الفنية</h2><div class="box">'+row('🧩','اسم الحزمة',a.pkg)+'</div></div>';
+  if(old.length){h+='<div class="sec" id="old"><h2>الإصدارات السابقة</h2><div class="box">'+old.map(function(o){return '<div class="old"><span>'+esc(o.name)+' '+esc(o.version)+' · '+esc(o.size)+' MB</span><a href="'+esc(o.file)+'">تنزيل</a></div>'}).join('')+'</div></div>'}
+  h+='<div class="info">اضغط على «تنزيل» للحصول على الملف وافتحه. إذا طلب منك ذلك، اسمح بالتثبيت من مصادر خارجية ثم اضغط «تثبيت».</div>';
+  $('app').innerHTML=h;
+  $('bar').style.display='flex';
+  $('dl').href=a.file;$('dlsz').textContent=a.size+' MB';
+  if(!old.length)$('oldBtn').style.display='none';
+  $('dl').onclick=function(){count(a)};
+}
+
+function count(a){
+  var n=(a.downloads||0)+1;a.downloads=n;
+  ['dcount','dc2'].forEach(function(i){if($(i))$(i).textContent=n});
+  try{fetch(FB_URL+'/site_app/current/downloads.json',{method:'PUT',body:JSON.stringify(n)})}catch(e){}
+}
+
+getData().then(render).catch(function(){render(null)});
+</script>
+</body>
+</html>
