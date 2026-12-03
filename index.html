@@ -3,7 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عبود متواضع | تنزيل التطبيق</title>
+<title>عبود متواضع | تنزيل تطبيق M-Chat الرسمي</title>
+<meta name="description" content="عبود متواضع – تنزيل تطبيق M-Chat الرسمي. دردشة وتوثيق حسابات بشارة زرقاء. حمّل آخر نسخة من الموقع الرسمي.">
+<meta name="keywords" content="عبود متواضع, عبودي متواضع, عبود, M-Chat, mchat, تنزيل تطبيق, توثيق حسابات, شارة زرقاء">
+<meta name="author" content="عبود متواضع">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://malksoz.github.io/ia7_i/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="عبود متواضع | تنزيل تطبيق M-Chat الرسمي">
+<meta property="og:description" content="تنزيل تطبيق M-Chat الرسمي من موقع عبود متواضع.">
+<meta property="og:url" content="https://malksoz.github.io/ia7_i/">
+<meta name="twitter:card" content="summary">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
@@ -13,6 +24,7 @@ a{color:var(--c)}
 .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--l);display:flex;align-items:center;gap:12px;padding:10px 14px}
 .top .brand{flex:1;font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:8px}
 .top .brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#fbbf24,#b45309);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:.95rem}
+.vb{width:1.1em;height:1.1em;vertical-align:-.17em;margin-inline-start:.28em;display:inline-block}
 .ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#eef2f7;color:#334155}
 .wrap{max-width:720px;margin:0 auto;padding:14px}
 .hero{background:#fff;border:1px solid var(--l);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center}
@@ -46,9 +58,11 @@ footer{text-align:center;color:var(--m);font-size:.78rem;padding:20px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="vbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55c3f6"/><stop offset="1" stop-color="#2a9fe8"/></linearGradient></defs>
+<symbol id="vb" viewBox="0 0 24 24"><polygon points="12.00,0.60 13.79,2.98 16.36,1.47 17.11,4.35 20.06,3.94 19.65,6.89 22.53,7.64 21.02,10.21 23.40,12.00 21.02,13.79 22.53,16.36 19.65,17.11 20.06,20.06 17.11,19.65 16.36,22.53 13.79,21.02 12.00,23.40 10.21,21.02 7.64,22.53 6.89,19.65 3.94,20.06 4.35,17.11 1.47,16.36 2.98,13.79 0.60,12.00 2.98,10.21 1.47,7.64 4.35,6.89 3.94,3.94 6.89,4.35 7.64,1.47 10.21,2.98" fill="url(#vbg)" stroke="url(#vbg)" stroke-width="1.3" stroke-linejoin="round"/><path d="M7.4 12.6L10.6 15.6L16.8 8.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <div class="top">
   <div class="ic">☰</div>
-  <div class="brand"><i>ع</i>عبود متواضع</div>
+  <div class="brand"><i>ع</i>عبود متواضع<svg class="vb"><use href="#vb"/></svg></div>
   <div class="ic">🔍</div>
 </div>
 
@@ -65,6 +79,7 @@ footer{text-align:center;color:var(--m);font-size:.78rem;padding:20px}
 <script>
 // رابط Firebase (نفس قاعدة البوت). يُستخدم إذا لم يتوفر app.json بجانب الصفحة
 var FB_URL="https://ueiw-12d0e-default-rtdb.asia-southeast1.firebasedatabase.app";
+var BADGE='<svg class="vb"><use href="#vb"/></svg>';
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function row(ic,label,val,link){return '<div class="row"><div class="ri">'+ic+'</div><div><small>'+label+'</small><b>'+(link?'<a href="'+esc(link)+'">'+esc(val)+'</a>':esc(val))+'</b></div></div>'}
@@ -79,8 +94,8 @@ function render(d){
   var a=d.current,old=d.old||[];
   document.title=a.name+' | عبود متواضع';
   var h='';
-  h+='<div class="hero"><div class="app-ic">'+(a.icon?'<img src="'+esc(a.icon)+'" alt="">':esc((a.name||'?').charAt(0)))+'</div><div><h1>'+esc(a.name)+' '+esc(a.version)+'</h1><p>'+esc(a.developer||'عبود متواضع')+'</p></div></div>';
-  h+='<div class="stats"><div><b>'+esc(a.size)+' MB</b><span>الحجم</span></div><div><b id="dcount">'+(a.downloads||0)+'</b><span>تنزيلات</span></div><div><b>آمن ✔</b><span>فحص</span></div></div>';
+  h+='<div class="hero"><div class="app-ic">'+(a.icon?'<img src="'+esc(a.icon)+'" alt="">':esc((a.name||'?').charAt(0)))+'</div><div><h1>'+esc(a.name)+' '+esc(a.version)+BADGE+'</h1><p>'+esc(a.developer||'عبود متواضع')+'</p></div></div>';
+  h+='<div class="stats"><div><b><bdi>'+esc(a.size)+' MB</bdi></b><span>الحجم</span></div><div><b id="dcount">'+(a.downloads||0)+'</b><span>تنزيلات</span></div><div><b>آمن ✔</b><span>فحص</span></div></div>';
   h+='<div class="promo"><h3>'+esc(a.name)+'</h3><p>'+esc((a.desc||'حمّل التطبيق مجاناً من الموقع الرسمي').slice(0,90))+'</p><div class="go">›</div></div>';
   if(a.desc)h+='<div class="sec"><h2>وصف التطبيق</h2><div class="box desc">'+esc(a.desc)+'</div></div>';
   h+='<div class="sec"><h2>معلومات حول '+esc(a.name)+' '+esc(a.version)+'</h2></div>';
@@ -94,7 +109,7 @@ function render(d){
   h+='<div class="info">اضغط على «تنزيل» للحصول على الملف وافتحه. إذا طلب منك ذلك، اسمح بالتثبيت من مصادر خارجية ثم اضغط «تثبيت».</div>';
   $('app').innerHTML=h;
   $('bar').style.display='flex';
-  $('dl').href=a.file;$('dlsz').textContent=a.size+' MB';
+  $('dl').href=a.file;$('dlsz').innerHTML='<bdi>'+esc(a.size)+' MB</bdi>';
   if(!old.length)$('oldBtn').style.display='none';
   $('dl').onclick=function(){count(a)};
 }
